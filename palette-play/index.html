@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Play Mango Pop, a 15-second fruit-tapping challenge, or build a palette for a snack pouch and game interface. Designed by Samuel Charles.">
 <meta name="theme-color" content="#FFF5DA">
+<meta property="og:title" content="Mango Pop · Palette Play">
+<meta property="og:description" content="How many mangoes can you tap in 15 seconds? Play Samuel Charles’s browser game or explore the five-colour palette.">
+<meta property="og:type" content="website">
 <title>Palette Play — Samuel Charles</title>
 <style>
 *{box-sizing:border-box}
@@ -111,7 +114,11 @@ footer{padding:19px 0 31px;border-top:1px solid var(--line);flex-wrap:wrap}
 #game:target #packageView,#game:target figcaption,#game:target #halo{display:none}
 #game:target #gameBar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(92vw,460px);margin:0 auto;padding:12px 0;color:#231338}
 #gameBar a{font-size:14px;font-weight:700}
-#gameBar strong{font-size:17px;letter-spacing:-.5px}
+#gameBar strong{font-size:clamp(14px,4vw,17px);letter-spacing:-.5px}
+#copyGame{font-size:13px;font-weight:700;padding:8px 10px;border:1px solid #231338;border-radius:24px;background:#231338;color:#fff5da}
+#copyGame:hover{background:#442950}
+#gameBar a{font-size:clamp(12px,3.75vw,14px)}
+@media(max-width:340px){#game:target #gameBar{gap:4px;width:96vw}}
 #game:target main{display:block;margin:0 auto;padding:0 0 14px}
 #game:target .gallery{background:transparent!important;overflow:visible;padding:0;border-radius:0}
 #game:target #lensView{display:flex;width:100%}
@@ -124,7 +131,7 @@ footer{padding:19px 0 31px;border-top:1px solid var(--line);flex-wrap:wrap}
 </style>
 </head>
 <body id="game">
-<nav id="gameBar" aria-label="Mango Pop"><strong>Palette Play</strong><a href="#studio">Edit colours</a></nav>
+<nav id="gameBar" aria-label="Mango Pop"><strong>Palette Play</strong><a href="#studio">Edit colours</a><button type="button" id="copyGame" aria-live="polite">Copy link</button></nav>
 <header>
   <div class="byline"><div class="brand">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0V32M0 16H32M4.7 4.7L27.3 27.3M4.7 27.3L27.3 4.7" fill="none" stroke="#563DFC" stroke-width="6"/></svg>
@@ -498,6 +505,17 @@ function runStudio() {
     for(const t of ['pack','game']) el(t+'Tab').setAttribute('aria-pressed',String(t===tab));
     if(tab==='pack'&&phase==='playing') {
       phase='ready'; points=0; clearInterval(timer);paintGame();
+    }
+  };
+  const copyGame=el('copyGame');
+  copyGame.onclick=async()=>{
+    const gameURL=location.protocol==='file:'?'https://binnu24.github.io/binnu24/palette-play/#game':location.href.split('#')[0]+'#game';
+    try {
+      await navigator.clipboard.writeText(gameURL);
+      copyGame.textContent='Copied!';
+      setTimeout(()=>{copyGame.textContent='Copy link';},1800);
+    } catch {
+      window.prompt('Copy this game link',gameURL);
     }
   };
   draw();
