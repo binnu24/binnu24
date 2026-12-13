@@ -4,6 +4,14 @@
 
 I design interfaces for Snapchat games and packaging for food brands. A player needs to spot the next move mid-run. A shopper needs to tell two recipes apart on a crowded shelf. I use type, colour and spacing to make both decisions easier.
 
+## Palette Play
+
+[![Mango Punch palette applied to a snack pouch and a mobile game](./palette-play/mango-punch.svg)](https://github.com/binnu24/binnu24/tree/main/palette-play)
+
+I made a colour tool that lets you try the same five colours on a snack pouch and a 2D Lens game interface. Change the palette, then try the 15-second mango challenge.
+
+[**Explore the three colourways**](https://github.com/binnu24/binnu24/tree/main/palette-play) · [Download the browser demo](https://github.com/binnu24/binnu24/raw/refs/heads/main/palette-play/index.html)
+
 ## Selected work
 
 ### Diwali Dash · Snapchat game UI

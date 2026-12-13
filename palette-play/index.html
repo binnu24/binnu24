@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palette Play — Samuel Charles</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--fg:#171721;--muted:#62636c;--line:#dfdfe3;--bg:#f4f3ee}
+body{margin:0;color:var(--fg);background:#fff;font:16px/1.45 "Helvetica Neue",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=color]{cursor:pointer}
+button,select{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+button:hover:enabled,select:hover{background:#f0f0ee;border-color:#b3b3bb}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #5245ff;outline-offset:3px}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:3px}
+header,main,footer{margin:auto;width:min(1370px,93vw)}
+header,footer,.row,.exports,.byline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:clamp(22px,2vw,32px);letter-spacing:-1.2px;font-weight:900;display:flex;gap:10px;align-items:center;line-height:1}
+.brand svg{height:34px;width:34px;flex-shrink:0}
+.byline{gap:18px}
+.byline a,footer,.hint{font-size:14px;color:var(--muted)}
+.primary,.primary:hover:enabled{background:var(--fg);color:white;border-color:var(--fg)}
+.primary:hover:enabled{background:#353544}
+main{display:grid;grid-template-columns:minmax(270px,315px) 1fr;gap:clamp(18px,3vw,48px);padding:32px 0}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(30px,2.5vw,38px);letter-spacing:-1.5px;line-height:1.08}
+.hint{margin:10px 0 20px;max-width:55ch}
+#themes{width:100%;height:44px;background:white}
+#fields{margin:15px 0 20px}
+.field{display:grid;grid-template-columns:54px minmax(42px,1fr) 85px 35px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #efefee}
+.field label{font-weight:600;font-size:14px}
+.swatch{height:48px;display:block;border:1px solid #0001;border-radius:10px;overflow:hidden;position:relative}
+.swatch:focus-within{outline:3px solid #5245ff;outline-offset:2px}
+.swatch input{border:0;position:absolute;width:100%;height:100%;inset:0;opacity:0;padding:0}
+.hex{font:14px/1.5 ui-monospace,Consolas,monospace;width:84px;border:1px solid transparent;border-radius:5px;padding:6px 5px;text-transform:uppercase}
+.hex:hover{border-color:var(--line)}
+.lock{padding:6px;border:0;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.lock[aria-pressed=true]{background:#e7e5ff;color:#3b2aa5}
+.lock[aria-pressed=false] .shackle{transform:translate(4px,-2px)}
+#shuffle{flex:1}
+#contrast{font-size:13px;color:var(--muted);margin:16px 0 0}
+#status{font-size:13px;font-weight:600;margin-top:10px;min-height:1.45em}
+.gallery{border-radius:24px;position:relative;display:flex;align-items:center;justify-content:center;gap:4%;padding:52px 4% 26px;min-width:0;background:var(--bg);overflow:hidden;isolation:isolate}
+#halo{position:absolute;width:90%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:-1;opacity:.27;border-radius:50%}
+figure{display:flex;flex-direction:column;align-items:center}
+#packageView{width:53%}
+#lensView{width:41%}
+#package{width:100%;max-width:415px;filter:drop-shadow(0 17px 15px #24182719)}
+#phone{position:relative;width:100%;max-width:330px;aspect-ratio:9/16;filter:drop-shadow(0 16px 18px #24182717)}
+#package svg,#display svg,#target svg{display:block;width:100%;height:auto}
+#display{position:absolute;inset:0}
+figcaption{font-size:13px;font-weight:600;letter-spacing:.2px;text-align:center;padding-top:30px}
+#packageView figcaption{padding-top:18px}
+#play,#target{position:absolute;background:transparent;padding:0;border:0;touch-action:manipulation;user-select:none}
+#play{width:64%;height:12%;left:18%;top:83%;border-radius:100px}
+#play:hover{box-shadow:0 0 0 4px #fff9}
+#target{width:30%;aspect-ratio:1;border-radius:50%}
+#target:hover{filter:brightness(1.06)}
+#target:active{transform:scale(.92)}
+#result{position:absolute;top:29%;left:8%;width:84%;text-align:center;border:3px solid;border-radius:22px;padding:11% 3%}
+#result strong{display:block;font-size:clamp(30px,4vw,64px);line-height:1.15}
+#replay{margin-top:12%;min-height:44px}
+#tabs{display:none}
+footer{padding:19px 0 31px;border-top:1px solid var(--line);flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:1000px){
+  header{padding:17px 0}
+  .byline a{display:none}
+  main{grid-template-columns:1fr;padding:22px 0;gap:18px}
+  #fields{display:flex;gap:8px;justify-content:space-between;margin:10px 0}
+  .field{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;border:none;padding:0}
+  .field label{font-size:13px}
+  .swatch{width:100%;height:47px}
+  .hex{font-size:clamp(11px,1.7vw,15px);width:100%;padding:3px 0;text-align:center}
+  .lock{width:100%}
+  .hint{margin:6px 0 13px}
+  .gallery{padding:32px 5% 22px}
+  #contrast{margin-top:10px}
+  #status:empty{display:none}
+}
+@media(max-width:590px){
+  .exports{gap:5px}
+  .exports button{font-size:12px;padding:9px}
+  .brand{font-size:20px;gap:6px}
+  .brand svg{width:26px;height:26px}
+  #tabs{display:flex;gap:6px;margin-bottom:10px}
+  #tabs button{flex:1}
+  #tabs [aria-pressed=true]{background:var(--fg);color:white}
+  #packageView{width:100%}
+  #lensView{width:min(100%,310px)}
+  .gallery[data-view=pack] #lensView,.gallery[data-view=game] #packageView{display:none}
+  .gallery{padding:26px 18px 18px}
+  #fields{gap:4px}
+  .field label{font-size:12px}
+  .hex{font-size:clamp(10px,2.85vw,13px)}
+  figcaption{padding-top:16px}
+  #halo{width:132%}
+  footer{font-size:12px}
+}
+@media(max-width:370px){header{flex-wrap:wrap}.exports{width:100%}.exports button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="byline"><div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0V32M0 16H32M4.7 4.7L27.3 27.3M4.7 27.3L27.3 4.7" fill="none" stroke="#563DFC" stroke-width="6"/></svg>
+    Palette Play
+  </div>
+  <a href="https://github.com/binnu24">Samuel Charles</a></div>
+  <div class="exports"><button id="css" title="Download colour variables as CSS">Save CSS</button><button class="primary" id="svg" title="Download both designs as one SVG board">Save SVG</button></div>
+</header>
+<main>
+  <section aria-label="Colour editor">
+    <h1>Build a palette</h1>
+    <p class="hint">Choose a swatch or edit its hex code. Lock colours you want to keep when you shuffle.</p>
+    <select id="themes" aria-label="Choose a full palette"></select>
+    <div id="fields"></div>
+    <div class="row"><button id="shuffle" class="primary">Shuffle colours</button><button id="undo" disabled>Undo</button></div>
+    <p id="contrast"></p>
+    <p id="status" aria-live="polite"></p>
+  </section>
+  <section aria-label="Live previews">
+    <div id="tabs"><button id="packTab" aria-pressed="true">Pouch</button><button id="gameTab" aria-pressed="false">Play game</button></div>
+    <div class="gallery" data-view="pack" id="gallery">
+      <div id="halo"></div>
+      <figure id="packageView"><div id="package"></div><figcaption>Mello · Pouch concept</figcaption></figure>
+      <figure id="lensView">
+        <div id="phone">
+          <div id="display"></div>
+          <button id="play" aria-label="Play Mango Pop for 15 seconds"></button>
+          <button id="target" aria-label="Collect mango" hidden></button>
+          <div id="result" hidden><span>Time’s up</span><strong id="final" aria-live="polite"></strong><button id="replay">Play again</button></div>
+        </div>
+        <figcaption>Mango Pop · 2D Lens UI concept</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer><span>Original design study by <a href="https://github.com/binnu24">Samuel Charles</a></span><span>Screen colours in sRGB · No camera required</span></footer>
+<script>
+'use strict';
+function artKit() {
+  const themes = [
+    { name: 'Mango Punch', colors: ['#231338', '#FFF5DA', '#FFCA23', '#FF512B', '#008673'] },
+    { name: 'Berry Pop', colors: ['#320D32', '#FFF2F7', '#FF92BE', '#DA2150', '#8E65EB'] },
+    { name: 'Night Swim', colors: ['#10183B', '#F5F9FF', '#C0F654', '#6353F9', '#00ACA8'] }
+  ];
+  const roles = ['Ink', 'Paper', 'Sun', 'Pop', 'Leaf'];
+  const font = `font-family="Arial, Helvetica, sans-serif"`;
+  const range = (n, fn) => Array.from({length:n}, (_,i)=>fn(i)).join('');
+  const place = (shape, x, y, s=1, angle=0) =>
+    `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${s})">${shape}</g>`;
+  const label = (words, x, y, size, fill, width, extra='') =>
+    `<text x="${x}" y="${y}" font-size="${size}" font-weight="900" fill="${fill}" text-anchor="middle" textLength="${width}" lengthAdjust="spacingAndGlyphs" ${extra}>${words}</text>`;
+  const shine = (x,y,s,fill) => place(`<path fill="${fill}" d="M0-26C3-7 5-3 22 0C5 3 3 7 0 26C-3 7-5 3-22 0C-5-3-3-7 0-26Z"/>`,x,y,s);
+  const leaf = (x,y,s,angle,fill,vein) => place(
+    `<path d="M0 0Q-24-71 60-91Q82-12 0 0Z" fill="${fill}"/>
+     <path d="M0 0L47-72" stroke="${vein}" stroke-width="3" fill="none" opacity=".55"/>`,x,y,s,angle);
+  function fruit(colors, face=true) {
+    const [ink,paper,sun,pop,green] = colors;
+    const shape = 'M-7-76C-81-82-100 15-54 70Q-23 105 14 74C41 53 82 55 81 3C80-40 48-64-7-76Z';
+    return `<path fill="${sun}" stroke="${ink}" stroke-width="5" d="${shape}"/>
+      <path fill="${ink}" opacity=".11" d="M-53 67Q-23 103 13 72C43 48 88 54 78-13Q66 29 26 31T-53 67Z"/>
+      <path d="M-54-29Q-46-52-26-54" fill="none" stroke="${paper}" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-4-76L-15-99" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-8-83Q3-130 67-107Q43-57-8-83Z" fill="${green}" stroke="${ink}" stroke-width="5"/>
+      <path d="M-6-83L41-99" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
+      ${face ? `<g transform="rotate(-7)">
+        <path d="M-69-15H66V-8L60-5C56 25 17 28 11-3Q5-9-4-3C-8 29-52 25-57-4L-69-8Z" fill="${ink}"/>
+        <path d="M-42 5L-33-7M26 5L35-7" stroke="${paper}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-12 27Q1 46 19 23" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g fill="${pop}"><ellipse cx="-39" cy="27" rx="10" ry="5"/><ellipse cx="43" cy="22" rx="10" ry="5"/></g>
+      </g>` : ''}`;
+  }
+  function pack(colors) {
+    const [ink,paper,sun,pop,green] = colors;
+    const shape = 'M7 2H373V37Q357 43 373 49L369 69C355 224 380 430 378 469L373 499Q190 517 7 499L2 469C-1 436 27 214 11 69L7 49Q23 43 7 37Z';
+    const stripe = `<path d="M4 18H375M5 23H375M5 28H375M0 484H380M0 489H380M0 494H380" stroke="${ink}" opacity=".14" stroke-width="2"/>`;
+    return `<defs>
+      <clipPath id="bag"><path d="${shape}"/></clipPath>
+      <linearGradient id="fold"><stop stop-opacity=".21"/><stop offset=".035" stop-color="white" stop-opacity=".2"/><stop offset=".078" stop-opacity=".06"/><stop offset=".2" stop-color="white" stop-opacity=".08"/><stop offset=".57" stop-opacity="0"/><stop offset=".88" stop-opacity=".045"/><stop offset=".94" stop-color="white" stop-opacity=".2"/><stop offset="1" stop-opacity=".26"/></linearGradient>
+    </defs>
+    <path d="${shape}" transform="translate(7 12)" opacity=".13" fill="${ink}"/>
+    <g clip-path="url(#bag)">
+      <rect width="380" height="510" fill="${paper}"/>
+      <path d="M0 264C117 166 257 325 380 186V520H0Z" fill="${pop}"/>
+      <rect width="380" height="41" fill="${sun}"/>
+      <path d="M4 53H375M5 57H375" stroke="${ink}" opacity=".14" stroke-width="2"/>
+      ${stripe}
+      ${label('FRUIT SNACKS',190,88,17,ink,149,'letter-spacing="3"')}
+      <g transform="rotate(-5 190 170)">
+        ${label('mello',190,180,115,ink,302,`stroke="${ink}" stroke-width="5" stroke-linejoin="round" letter-spacing="-8"`)}
+        <path d="M54 198Q169 172 322 197Q213 185 54 198Z" fill="${green}"/>
+      </g>
+      ${leaf(139,392,1.5,-72,green,paper)}${leaf(119,400,.9,-106,green,paper)}
+      ${leaf(253,371,1.57,-8,green,paper)}${leaf(238,391,1.27,35,green,paper)}
+      ${place(fruit(colors),190,327,1.09,10)}
+      ${shine(80,246,.84,ink)}${shine(318,370,1,paper)}${shine(52,394,.59,paper)}${shine(290,229,.46,paper)}
+      <rect x="59" y="412" width="262" height="48" rx="24" fill="${ink}"/>
+      ${label('MANGO BITES',190,445,28,paper,211,'letter-spacing="1"')}
+      ${label('50 g',190,481,17,ink,38)}
+      <rect width="380" height="510" fill="url(#fold)"/>
+      <path d="M4 499L29 407L6 462M375 492L352 390L374 446M10 70L57 91L14 86M370 71L325 90L366 85" fill="${ink}" opacity=".08"/>
+    </g>
+    <path d="${shape}" stroke="${ink}" stroke-opacity=".25" stroke-width="1.5" fill="none"/>`;
+  }
+  function game(colors) {
+    const [ink,paper,sun,pop,green] = colors;
+    return `<defs><clipPath id="screen"><rect x="2" y="2" width="356" height="636" rx="34"/></clipPath></defs>
+      <g clip-path="url(#screen)">
+        <rect width="360" height="640" fill="${sun}"/>
+        <g transform="translate(180 320)" opacity=".24" fill="${paper}">
+          ${range(16,i=>`<path d="M0 0L-40-454H40Z" transform="rotate(${i*22.5})"/>`)}
+        </g>
+        <circle cx="180" cy="319" r="133" fill="${pop}"/>
+        <path d="M-6 425Q67 339 168 435Q272 355 365 403V640H-6Z" fill="${paper}"/>
+        <path d="M-6 479Q71 389 219 475Q305 398 370 440V640H-6Z" fill="${green}"/>
+        <path d="M0 567Q57 488 197 561Q274 590 360 484V640H0Z" fill="${ink}" opacity=".3"/>
+        ${leaf(15,649,1.31,-25,ink,green)}${leaf(-18,656,1.62,16,ink,green)}
+        ${leaf(334,664,1.41,-55,ink,green)}${leaf(354,653,1.25,-91,ink,green)}
+        ${shine(54,267,.75,paper)}${shine(315,348,1,paper)}${shine(278,238,.63,ink)}${shine(43,386,.48,ink)}
+        <g fill="${ink}"><rect x="18" y="18" width="142" height="47" rx="23.5"/><rect x="212" y="18" width="130" height="47" rx="23.5"/></g>
+        ${label('SCORE',64,48,16,paper,56)}${label('00',125,50,23,sun,29,'id="score"')}
+        ${label('TIME',251,48,16,paper,42)}${label('15s',304,50,23,sun,42,'id="time"')}
+        <g id="intro">
+          <g transform="rotate(-6 180 160)">
+            ${label('MANGO',180,156,69,ink,263,`letter-spacing="-4" stroke="${ink}" stroke-width="3" stroke-linejoin="round"`)}
+            ${label('POP!',180,227,88,paper,200,`letter-spacing="-5" stroke="${ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"`)}
+          </g>
+          ${place(fruit(colors),180,352,.99,12)}
+          ${label('Tap as many mangoes',180,489,22,paper,225,`stroke="${ink}" stroke-width="4" paint-order="stroke"`)}
+          ${label('as you can in 15 seconds',180,515,22,paper,253,`stroke="${ink}" stroke-width="4" paint-order="stroke"`)}
+          <rect x="67" y="542" width="226" height="68" rx="34" fill="${ink}"/>
+          <rect x="67" y="536" width="226" height="65" rx="32.5" fill="${paper}" stroke="${ink}" stroke-width="4"/>
+          ${label('PLAY',167,580,31,ink,85,'letter-spacing="1"')}
+          <path d="M227 556L246 569L227 582Z" fill="${ink}"/>
+        </g>
+      </g>
+      <rect x="2" y="2" width="356" height="636" rx="34" stroke="${ink}" stroke-width="4" fill="none"/>`;
+  }
+  function svg(width,height,contents,title) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" ${font} role="img" aria-label="${title}"><title>${title}</title>${contents}</svg>`;
+  }
+  function board(colors, name) {
+    const [ink,paper,sun,pop,green] = colors;
+    const [first,second] = name.split(' ');
+    const row = colors.map((color,i)=>`<rect x="${50+70*i}" y="368" width="62" height="78" rx="9" fill="${color}" stroke="${ink}" stroke-width="1.3" stroke-opacity=".35"/>`).join('');
+    const body = `<rect width="1200" height="630" rx="26" fill="${paper}"/>
+      <path d="M686 0H1174Q1200 0 1200 26V604Q1200 630 1174 630H684L514 298Z" fill="${sun}" opacity=".3"/>
+      <circle cx="806" cy="300" r="300" fill="${pop}" opacity=".2"/>
+      <g transform="translate(69 115)" stroke="${ink}" stroke-width="8">
+        ${range(4,i=>`<path d="M-19 0H19" transform="rotate(${i*45})"/>`)}
+      </g>
+      ${label('PALETTE PLAY',206,124,23,ink,193,'letter-spacing="3"')}
+      <g fill="${ink}" font-size="94" font-weight="900" letter-spacing="-6">
+        <text x="46" y="238" textLength="${first.length>=5?331:245}" lengthAdjust="spacingAndGlyphs">${first}</text>
+        <text x="46" y="323" textLength="${second.length>=5?304:245}" lengthAdjust="spacingAndGlyphs">${second}</text>
+      </g>
+      ${row}
+      ${label('Packaging  +  Lens UI',203,505,29,ink,304)}
+      ${place(pack(colors),414,101,.91,-6)}
+      ${place(game(colors),843,48,.835,0)}`;
+    return svg(1200,630,body,`${name} palette on a mango snack pouch and a 2D game interface`);
+  }
+  return { roles, themes, svg, fruit, pack, game, board, place };
+}
+
+function colourTools() {
+  const hex = value => {
+    let clean = value.trim().replace(/^#/, '').toUpperCase();
+    if (/^[0-9A-F]{3}$/.test(clean)) clean = clean.split('').map(ch => ch + ch).join('');
+    return /^[0-9A-F]{6}$/.test(clean) ? '#' + clean : null;
+  };
+  function fromHSL(h, s, l) {
+    const amplitude = s * Math.min(l, 1 - l);
+    const digit = n => {
+      const k = (n + ((h % 360) + 360) % 360 / 30) % 12;
+      const v = l - amplitude * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return Math.round(255 * v).toString(16).padStart(2, '0');
+    };
+    return ('#' + digit(0) + digit(8) + digit(4)).toUpperCase();
+  }
+  function shuffle(current, locked, random=Math.random) {
+    const h = Math.floor(random()*360);
+    const offset = random() < .5 ? -1 : 1;
+    const fresh = [
+      fromHSL(h+186, .51, .14),
+      fromHSL(h+7, .85, .94),
+      fromHSL(h, .96, .58+random()*.11),
+      fromHSL(h+offset*(45+random()*45), .89, .56),
+      fromHSL(h-offset*(85+random()*55), .70, .33)
+    ];
+    return fresh.map((val,i)=>locked[i] ? current[i] : val);
+  }
+  function luminance(h) {
+    const rgb = h.slice(1).match(/../g).map(val=>parseInt(val,16)/255)
+      .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+    return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+  }
+  function contrast(a,b) {
+    const x=luminance(a), y=luminance(b);
+    return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+  }
+  const cssTokens = (roles,colors) => ':root {\n' + roles.map((r,i)=>'  --'+r.toLowerCase()+': '+colors[i]+';').join('\n') + '\n}\n';
+  function nextPosition(prev,random=Math.random) {
+    // A 30% wide square in a 9:16 viewport. Leave room for the score and timer.
+    for(let attempt=0;attempt<12;attempt++) {
+      const x=3+random()*64, y=14+random()*64;
+      if(!prev || Math.hypot(x-prev.x,(y-prev.y)*16/9)>34) return {x,y};
+    }
+    return {x:prev.x<35?65:4,y:prev.y<46?77:15};
+  }
+  return {hex,shuffle,contrast,cssTokens,nextPosition};
+}
+
+function runStudio() {
+  const { roles, themes, svg, fruit, pack, game, board, place } = artKit();
+  const { hex, shuffle, contrast, cssTokens, nextPosition } = colourTools();
+  const el = id => document.getElementById(id);
+  const editor = el('fields');
+  const locked = roles.map(()=>false);
+  const history = [];
+  let colors = themes[0].colors.slice();
+  let editing = -1;
+  let phase = 'ready', points = 0, deadline = 0, timer, position;
+  const themeIndex = () => themes.findIndex(t=>t.colors.every((c,i)=>colors[i]===c));
+  const say = message => { el('status').textContent = message; };
+  function remember() {
+    if(history.length>=50) history.shift();
+    history.push(colors.slice());
+    el('undo').disabled=false;
+  }
+  function replace(next) {
+    editing=-1;
+    if(next.every((v,i)=>v===colors[i])) return;
+    remember();
+    colors=next.slice();
+    draw();
+  }
+  function updateOne(i, value) {
+    const code=hex(value);
+    if(!code) {
+      el('hex'+i).value=colors[i];
+      say('Enter a three- or six-digit hex colour.');
+      return;
+    }
+    if(colors[i]!==code) {
+      if(editing!==i) remember();
+      colors[i]=code;
+      say('');
+      draw();
+    }
+    el('hex'+i).value=code;
+  }
+  function draw() {
+    const i=themeIndex();
+    el('themes').value=i<0?'custom':String(i);
+    colors.forEach((val,j)=>{
+      el('swatch'+j).style.backgroundColor=val;
+      if(el('pick'+j).value.toUpperCase()!==val) el('pick'+j).value=val;
+      if(document.activeElement!==el('hex'+j)) el('hex'+j).value=val;
+    });
+    el('halo').style.backgroundColor=colors[2];
+    el('gallery').style.backgroundColor=colors[1];
+    el('package').innerHTML=svg(470,576,place(pack(colors),24,54,1,-5),'Mello mango bites packaging');
+    el('display').innerHTML=svg(360,640,game(colors),'Mango Pop game');
+    el('target').innerHTML=svg(220,220,place(fruit(colors),110,126,1,8),'Mango');
+    el('result').style.backgroundColor=colors[1];
+    el('result').style.color=colors[0];
+    const r=contrast(colors[0],colors[1]);
+    el('contrast').textContent='Ink on paper contrast ' + r.toFixed(2) + '∶1' + (r<4.5?' · Try a darker ink or lighter paper.':'');
+    document.querySelectorAll('figcaption').forEach(f=>f.style.color=contrast('#171721',colors[1])>=4.5?'#171721':'#ffffff');
+    paintGame();
+  }
+  el('themes').innerHTML=themes.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('')+'<option value="custom" disabled>Custom mix</option>';
+  el('themes').onchange=e=>{
+    const theme=themes[Number(e.target.value)];
+    if(theme) { replace(theme.colors); say('Loaded '+theme.name+'.'); }
+  };
+  roles.forEach((role,i)=>{
+    const row=document.createElement('div');
+    row.className='field';
+    row.innerHTML=`<div class="swatch" id="swatch${i}"><input id="pick${i}" type="color" aria-label="Pick ${role} colour"></div>
+      <label for="pick${i}">${role}</label>
+      <input class="hex" id="hex${i}" aria-label="${role} hex code" maxlength="7" autocomplete="off" spellcheck="false">
+      <button id="lock${i}" class="lock" aria-pressed="false" aria-label="Lock ${role} during shuffle" title="Keep ${role} when shuffling">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="shackle" d="M7 11V8A5 5 0 0 1 17 8V11"/><rect x="4" y="10" width="16" height="12" rx="3" fill="white"/><path d="M12 15v2"/></svg>
+      </button>`;
+    editor.appendChild(row);
+    const picker=el('pick'+i), input=el('hex'+i), lock=el('lock'+i);
+    picker.oninput=()=>{
+      if(hex(picker.value)===colors[i]) return;
+      updateOne(i,picker.value);
+      editing=i;
+    };
+    picker.onchange=()=>{updateOne(i,picker.value);editing=-1;};
+    picker.onblur=()=>{editing=-1;};
+    input.onfocus=()=>{editing=-1;input.select();};
+    input.onchange=()=>updateOne(i,input.value);
+    input.onkeydown=e=>{
+      if(e.key==='Enter') input.blur();
+      if(e.key==='Escape') {input.value=colors[i];input.blur();}
+    };
+    lock.onclick=()=>{
+      locked[i]=!locked[i];
+      lock.setAttribute('aria-pressed',String(locked[i]));
+      say(role+(locked[i]?' locked for shuffling.':' unlocked.'));
+    };
+  });
+  el('shuffle').onclick=()=>{
+    if(locked.every(Boolean)) {say('Unlock a colour before shuffling.');return;}
+    replace(shuffle(colors,locked));
+    say('Palette updated.');
+  };
+  el('undo').onclick=()=>{
+    if(!history.length) return;
+    editing=-1;
+    colors=history.pop();
+    el('undo').disabled=!history.length;
+    draw();
+    say('Previous palette restored.');
+  };
+  function download(text, type, extension) {
+    const url=URL.createObjectURL(new Blob([text],{type}));
+    const link=document.createElement('a');
+    link.href=url;link.download='palette-play.'+extension;
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    say('Exported '+link.download+'.');
+  }
+  el('css').onclick=()=>download(cssTokens(roles,colors),'text/css','css');
+  el('svg').onclick=()=>download(board(colors,themes[themeIndex()]?.name || 'Custom Mix'),'image/svg+xml','svg');
+
+  function paintGame() {
+    const nextScore=String(points).padStart(2,'0');
+    const score=el('score');
+    if(score.textContent!==nextScore) score.textContent=nextScore;
+    el('time').textContent=(phase==='ready'?15:Math.max(0,Math.ceil((deadline-performance.now())/1000)))+'s';
+    el('intro').style.display=phase==='ready'?'':'none';
+    el('play').hidden=phase!=='ready';
+    el('target').hidden=phase!=='playing';
+    el('result').hidden=phase!=='finished';
+    if(phase==='finished') el('final').textContent=points+' pts';
+  }
+  function move() {
+    position=nextPosition(position);
+    el('target').style.left=position.x+'%';
+    el('target').style.top=position.y+'%';
+  }
+  function tick() {
+    if(performance.now()>=deadline) {
+      phase='finished';
+      clearInterval(timer);
+      paintGame();
+      if(document.activeElement===el('target')||document.activeElement===document.body) el('replay').focus({preventScroll:true});
+    } else paintGame();
+  }
+  function start() {
+    clearInterval(timer);
+    points=0; deadline=performance.now()+15000; phase='playing';
+    move();paintGame();
+    el('target').focus({preventScroll:true});
+    timer=setInterval(tick,100);
+  }
+  el('play').onclick=el('replay').onclick=start;
+  el('target').onkeydown=e=>{if(e.repeat) e.preventDefault();};
+  el('target').onclick=()=>{
+    if(phase!=='playing') return;
+    if(performance.now()>=deadline) {tick();return;}
+    points++; move();paintGame();
+  };
+  for(const tab of ['pack','game']) el(tab+'Tab').onclick=()=>{
+    el('gallery').dataset.view=tab;
+    for(const t of ['pack','game']) el(t+'Tab').setAttribute('aria-pressed',String(t===tab));
+    if(tab==='pack'&&phase==='playing') {
+      phase='ready'; points=0; clearInterval(timer);paintGame();
+    }
+  };
+  draw();
+}
+runStudio();
+</script>
+</body>
+</html>
