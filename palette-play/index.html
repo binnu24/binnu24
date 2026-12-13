@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Play Mango Pop, a 15-second fruit-tapping challenge, or build a palette for a snack pouch and game interface. Designed by Samuel Charles.">
+<meta name="theme-color" content="#FFF5DA">
 <title>Palette Play — Samuel Charles</title>
 <style>
 *{box-sizing:border-box}
@@ -102,9 +104,27 @@ footer{padding:19px 0 31px;border-top:1px solid var(--line);flex-wrap:wrap}
   footer{font-size:12px}
 }
 @media(max-width:370px){header{flex-wrap:wrap}.exports{width:100%}.exports button{flex:1}}
+/* A shared #game link opens the challenge first, including on small screens. */
+#gameBar{display:none}
+#game:target{background:#fff5da}
+#game:target header,#game:target footer,#game:target #tabs,#game:target main>section:first-child,
+#game:target #packageView,#game:target figcaption,#game:target #halo{display:none}
+#game:target #gameBar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(92vw,460px);margin:0 auto;padding:12px 0;color:#231338}
+#gameBar a{font-size:14px;font-weight:700}
+#gameBar strong{font-size:17px;letter-spacing:-.5px}
+#game:target main{display:block;margin:0 auto;padding:0 0 14px}
+#game:target .gallery{background:transparent!important;overflow:visible;padding:0;border-radius:0}
+#game:target #lensView{display:flex;width:100%}
+#game:target #phone{width:min(92vw,47vh,440px);width:min(92vw,calc((100svh - 80px)*.5625),440px);max-width:none;min-width:170px}
+#game:target #result strong{font-size:clamp(26px,5.8vh,55px)}
+#game:target #result{padding:8% 3%}
+#game:target #replay{margin-top:8%}
+#game:target #phone button{touch-action:manipulation}
+.gameLink{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
-<body>
+<body id="game">
+<nav id="gameBar" aria-label="Mango Pop"><strong>Palette Play</strong><a href="#studio">Edit colours</a></nav>
 <header>
   <div class="byline"><div class="brand">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0V32M0 16H32M4.7 4.7L27.3 27.3M4.7 27.3L27.3 4.7" fill="none" stroke="#563DFC" stroke-width="6"/></svg>
@@ -113,7 +133,7 @@ footer{padding:19px 0 31px;border-top:1px solid var(--line);flex-wrap:wrap}
   <a href="https://github.com/binnu24">Samuel Charles</a></div>
   <div class="exports"><button id="css" title="Download colour variables as CSS">Save CSS</button><button class="primary" id="svg" title="Download both designs as one SVG board">Save SVG</button></div>
 </header>
-<main>
+<main id="studio">
   <section aria-label="Colour editor">
     <h1>Build a palette</h1>
     <p class="hint">Choose a swatch or edit its hex code. Lock colours you want to keep when you shuffle.</p>
@@ -135,7 +155,7 @@ footer{padding:19px 0 31px;border-top:1px solid var(--line);flex-wrap:wrap}
           <button id="target" aria-label="Collect mango" hidden></button>
           <div id="result" hidden><span>Time’s up</span><strong id="final" aria-live="polite"></strong><button id="replay">Play again</button></div>
         </div>
-        <figcaption>Mango Pop · 2D Lens UI concept</figcaption>
+        <figcaption>Mango Pop · <a class="gameLink" href="#game">Open game view</a></figcaption>
       </figure>
     </div>
   </section>
