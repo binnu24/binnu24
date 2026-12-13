@@ -10,7 +10,7 @@ I design interfaces for Snapchat games and packaging for food brands. A player n
 
 I made a colour tool that lets you try the same five colours on a snack pouch and a 2D Lens game interface. Change the palette, then try the 15-second mango challenge.
 
-[**Explore the three colourways**](https://github.com/binnu24/binnu24/tree/main/palette-play) · [Download the browser demo](https://github.com/binnu24/binnu24/raw/refs/heads/main/palette-play/index.html)
+[**Explore the three colourways**](https://github.com/binnu24/binnu24/tree/main/palette-play) · [Download the browser demo](https://github.com/binnu24/binnu24/raw/main/palette-play/index.html)
 
 ## Selected work
 

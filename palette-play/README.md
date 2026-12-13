@@ -4,7 +4,7 @@ A colour tool by [Samuel Charles](https://github.com/binnu24) for comparing **pa
 
 I gave a mango a pair of sunglasses and two jobs. On the Mello pouch it’s the face of the brand. In Mango Pop it’s the target you try to tap as many times as you can in 15 seconds.
 
-[**Download Palette Play**](https://github.com/binnu24/binnu24/raw/refs/heads/main/palette-play/index.html) · [View the source](./index.html)
+[**Download Palette Play**](https://github.com/binnu24/binnu24/raw/main/palette-play/index.html) · [View the source](./index.html)
 
 Open the downloaded `index.html` in a browser. It runs offline with no installation. If you see the source code on GitHub, select **Download raw file**.
 
