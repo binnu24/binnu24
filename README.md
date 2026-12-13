@@ -1,16 +1,29 @@
-## Hi there 👋
+![Samuel Charles, Senior Graphic Designer based in Chennai, India](./profile.svg)
 
-<!--
-**binnu24/binnu24** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+[Portfolio](https://faithvisual-studios.sambinny24.chatgpt.site) · [Behance](https://www.behance.net/SamuelCharles24) · [LinkedIn](https://www.linkedin.com/in/samuel-charles-44b395a7/)
 
-Here are some ideas to get you started:
+I design interfaces for Snapchat games and packaging for food brands. A player needs to spot the next move mid-run. A shopper needs to tell two recipes apart on a crowded shelf. I use type, colour and spacing to make both decisions easier.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Selected work
+
+### Diwali Dash · Snapchat game UI
+
+I paired a countdown timer with a light meter so players could see how much time they had left and how close they were to winning, all while guiding a running diya.
+
+[Try the Lens on Snapchat](https://www.snapchat.com/lens/234bdb816580436a97784fb4448edbcd?utm=qr) · [View the design](https://www.behance.net/gallery/258752075/Diwali-Dash-Snapchat-Game-Lens)
+
+### Ooredoo 5G Runner · 2D AR concept
+
+I mapped five screens from the first tap to the finish. I kept the running lane clear and used prompts and a target counter to guide the player.
+
+[Explore the screen flow](https://www.behance.net/gallery/258005611/Ooredoo-5G-Runner-Snapchat-Lens)
+
+### Cookd · Sambar masala packaging
+
+I designed two 50 g packs around a shared Cookd layout. Bilingual recipe names and dish photography help shoppers tell Tamil Nadu Lunch Sambar from Madras Tiffin Sambar at a glance.
+
+[Explore my packaging work on Behance](https://www.behance.net/SamuelCharles24)
+
+## Work with me
+
+I have 9+ years of design experience and work in Photoshop, Illustrator and Figma. I’m open to **remote roles and freelance projects**. [Connect on LinkedIn](https://www.linkedin.com/in/samuel-charles-44b395a7/).
