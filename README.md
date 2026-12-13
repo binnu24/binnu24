@@ -6,11 +6,11 @@ I design interfaces for Snapchat games and packaging for food brands. A player n
 
 ## Palette Play
 
-[![Mango Punch palette applied to a snack pouch and a mobile game](./palette-play/mango-punch.svg)](https://github.com/binnu24/binnu24/tree/main/palette-play)
+[![Mango Punch palette applied to a snack pouch and a mobile game](./palette-play/mango-punch.svg)](https://rawcdn.githack.com/binnu24/binnu24/8de0be004d1b5f2b59b42ab8b04b02670398c1b6/palette-play/index.html#game)
 
 I made a colour tool that lets you try the same five colours on a snack pouch and a 2D Lens game interface. Change the palette, then try the 15-second mango challenge.
 
-[**Explore the three colourways**](https://github.com/binnu24/binnu24/tree/main/palette-play) · [Download the browser demo](https://github.com/binnu24/binnu24/raw/main/palette-play/index.html)
+[**Play Mango Pop**](https://rawcdn.githack.com/binnu24/binnu24/8de0be004d1b5f2b59b42ab8b04b02670398c1b6/palette-play/index.html#game) · [Open the colour editor](https://rawcdn.githack.com/binnu24/binnu24/8de0be004d1b5f2b59b42ab8b04b02670398c1b6/palette-play/index.html) · [Explore the project](https://github.com/binnu24/binnu24/tree/main/palette-play)
 
 ## Selected work
 

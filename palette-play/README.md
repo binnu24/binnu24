@@ -4,9 +4,9 @@ A colour tool by [Samuel Charles](https://github.com/binnu24) for comparing **pa
 
 I gave a mango a pair of sunglasses and two jobs. On the Mello pouch it’s the face of the brand. In Mango Pop it’s the target you try to tap as many times as you can in 15 seconds.
 
-[**Download Palette Play**](https://github.com/binnu24/binnu24/raw/main/palette-play/index.html) · [View the source](./index.html)
+[**Play Mango Pop**](https://rawcdn.githack.com/binnu24/binnu24/8de0be004d1b5f2b59b42ab8b04b02670398c1b6/palette-play/index.html#game) · [Open the colour editor](https://rawcdn.githack.com/binnu24/binnu24/8de0be004d1b5f2b59b42ab8b04b02670398c1b6/palette-play/index.html) · [View the source](./index.html)
 
-Open the downloaded `index.html` in a browser. It runs offline with no installation. If you see the source code on GitHub, select **Download raw file**.
+The game opens in your browser. GitHack may ask you to confirm the destination on your first visit. Tap **Play** to start the 15-second round. No installation or account is needed. For offline use, [save the HTML file](https://github.com/binnu24/binnu24/raw/main/palette-play/index.html).
 
 ## Choose a palette
 
