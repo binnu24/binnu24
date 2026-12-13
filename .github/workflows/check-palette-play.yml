@@ -1,0 +1,38 @@
+name: Verify Palette Play links
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-palette-play.yml']
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the public game and its fallback without sign-in
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          const links = [
+            'https://binnu24.github.io/binnu24/palette-play/',
+            'https://rawcdn.githack.com/binnu24/binnu24/8de0be004d1b5f2b59b42ab8b04b02670398c1b6/palette-play/index.html'
+          ];
+          const results = await Promise.all(links.map(async url => {
+            try {
+              const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+              const html = await response.text();
+              const type = response.headers.get('content-type') || '';
+              const game = response.ok && type.includes('text/html') &&
+                ['id="game"', 'id="play"', 'id="target"', 'function runStudio()', '#game:target'].every(marker => html.includes(marker));
+              console.log(url, response.status, type, game ? 'Mango Pop found' : 'Game not found');
+              return game;
+            } catch (error) {
+              console.log(url, error.message);
+              return false;
+            }
+          }));
+          if (!results.some(Boolean)) process.exitCode = 1;
+          JS
